@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     GUEST_SESSION_HEADER_NAME: str = "X-Guest-Session-Id"
 
     # --- AWS SES (이메일 인증) ---
+    AWS_S3_BUCKET: str = ""
     AWS_REGION: str = "ap-northeast-2"
     AWS_ACCESS_KEY_ID: str = ""
     AWS_SECRET_ACCESS_KEY: str = ""

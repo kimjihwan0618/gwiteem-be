@@ -16,6 +16,7 @@ from app.core.logging_config import configure_api_logging, load_logging_config
 from app.routers import (
     auth,
     choice,
+    course,
     user,
 )
 
@@ -29,7 +30,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title=settings.APP_NAME,
     description="일상의 선택을 나누고 결과를 확인하는 서비스 API",
-    version="0.1.0",
+    version="1.0.0",
     lifespan=lifespan,
 )
 
@@ -62,6 +63,7 @@ async def app_exception_handler(request: Request, exc: AppException):
 API_PREFIX = "/api/v1"
 app.include_router(auth.router, prefix=API_PREFIX)
 app.include_router(choice.router, prefix=API_PREFIX)
+app.include_router(course.router, prefix=API_PREFIX)
 app.include_router(user.router, prefix=API_PREFIX)
 
 
