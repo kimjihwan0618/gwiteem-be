@@ -101,7 +101,8 @@ async def main(apply: bool) -> None:
                     from scripts.refresh_sample_data import backup_database
 
                     print(f"백업: {await backup_database(db)}")
-                    await seed_data(db)
+                    from scripts.seed_surveys import seed_surveys
+                    await seed_surveys(db)
                     await db.commit()
         print("저장 완료" if apply else "미리보기 완료. --apply로 스키마 및 더미데이터를 저장하세요.")
     finally:

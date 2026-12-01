@@ -208,3 +208,6 @@ python -m pytest app/tests -q
 기본 로그 경로는 로컬에서 `<BE>/logs/api-access.log`, NAS의 `/app` 마운트 배포에서는 `/app/logs/api-access.log`입니다. 로그를 배포 파일과 분리하려면 영속 디렉터리를 `/var/log/gwiteem`에 마운트하고 `file_path = "/var/log/gwiteem/api-access.log"`로 설정하세요. 실제 NAS 마운트 변경은 별도로 적용해야 합니다. 기본 TOML은 `app` 디렉터리와 함께 배포 패키지에 포함됩니다.
 
 표준 롤링 파일은 단일 프로세스용입니다. 여러 worker/컨테이너가 동일 파일에 기록하도록 구성하지 마세요. 다중 프로세스로 확장할 때는 `file_enabled = false`와 콘솔 로그 수집기의 롤링을 사용하거나 프로세스별 독립 파일 경로로 분리해야 합니다. 기존 Uvicorn 접근 로그는 별도 출력되며 필요하면 실행 옵션 `--no-access-log`로 중복 접근 로그를 끌 수 있습니다.
+# 속마음 질문 묶음 전환
+
+현재 속마음은 6개 카테고리의 질문 묶음, 전체/링크 공개, 응답 통계와 동의 기반 친구 비교를 지원합니다. API 및 데이터 초기화 정책은 [질문 묶음 문서](docs/surveys.md)를 참고하세요. 새 예시 데이터는 `python -m scripts.seed_surveys`로 보충합니다. 기존 단일 질문 관련 내용은 레거시 API 설명입니다.

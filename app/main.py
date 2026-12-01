@@ -18,6 +18,7 @@ from app.routers import (
     choice,
     course,
     user,
+    survey,
 )
 
 @asynccontextmanager
@@ -65,6 +66,7 @@ app.include_router(auth.router, prefix=API_PREFIX)
 app.include_router(choice.router, prefix=API_PREFIX)
 app.include_router(course.router, prefix=API_PREFIX)
 app.include_router(user.router, prefix=API_PREFIX)
+app.include_router(survey.router, prefix=API_PREFIX)
 
 
 @app.get("/health", tags=["health"])
