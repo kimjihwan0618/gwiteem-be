@@ -98,6 +98,7 @@ class CommentWrite(BaseModel):
 class CommentView(BaseModel):
     id: int
     parent_id: int | None
+    avatar_url: str | None = None
     author_name: str
     is_mine: bool
     content: str

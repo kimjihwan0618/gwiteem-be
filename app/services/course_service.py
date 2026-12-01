@@ -99,7 +99,7 @@ async def comments(db: AsyncSession, course_id: int, user_id: int | None, cursor
     rows, total, next_id = await repo.comments(db, course_id, cursor)
     counts, liked = await repo.comment_metrics(db, [c.id for c in rows], user_id)
     return CommentPage(items=[CommentView(
-        id=c.id, parent_id=c.parent_id, author_name=c.author.nickname, is_mine=c.user_id == user_id,
+        id=c.id, parent_id=c.parent_id, author_name=c.author.nickname, avatar_url=c.author.profile_image_url, is_mine=c.user_id == user_id,
         content=c.content, created_at=c.created_at, updated_at=c.updated_at,
         like_count=counts.get(c.id, 0), is_liked=c.id in liked,
     ) for c in rows], total_count=total, next_cursor=str(next_id) if next_id else None)
