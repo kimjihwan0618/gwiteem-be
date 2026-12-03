@@ -31,6 +31,25 @@ def payload(visibility: str = "public") -> dict:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("visibility", ["public", "unlisted"])
+async def test_author_delete_removes_answers(api, visibility) -> None:
+    from sqlalchemy import select, func
+    from app.models.survey import SurveyResponse
+    client, session = api
+    slug = (await client.post("/api/v1/surveys", headers=auth(1), json=payload(visibility))).json()["data"]["slug"]
+    path = f"/api/v1/surveys/{slug}"
+    await client.post(path + "/responses", headers=auth(2), json={"answers": [0, 1]})
+    assert (await client.delete(path)).status_code == 401
+    assert (await client.delete(path, headers=auth(2))).status_code == 403
+    assert (await client.get(path, headers=auth(1))).json()["data"]["participant_count"] == 1
+    assert (await client.delete(path, headers=auth(1))).status_code == 200
+    assert (await client.get(path)).status_code == 404
+    assert (await client.post(path + "/responses", headers=auth(2), json={"answers": [0, 1]})).status_code == 404
+    async with session() as db:
+        assert (await db.scalar(select(func.count()).select_from(SurveyResponse))) == 0
+
+
+@pytest.mark.asyncio
 async def test_guest_migration_preserves_account_answer(api) -> None:
     client, _ = api
     slug = (await client.post("/api/v1/surveys", headers=auth(1), json=payload())).json()["data"]["slug"]

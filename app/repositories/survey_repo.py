@@ -66,3 +66,9 @@ async def remove_response(response_id: int, db: AsyncSession) -> None:
 
 async def commit(db: AsyncSession) -> None:
     await db.commit()
+
+
+async def remove(survey: Survey, db: AsyncSession) -> None:
+    await db.execute(delete(SurveyResponse).where(SurveyResponse.survey_id == survey.id))
+    await db.delete(survey)
+    await db.commit()

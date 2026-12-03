@@ -11,6 +11,12 @@ from app.services import survey_service as service
 router = APIRouter(prefix="/surveys", tags=["surveys"])
 
 
+@router.delete("/{slug}", response_model=ApiResponse[None])
+async def remove(slug: str, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)) -> ApiResponse[None]:
+    await service.remove(slug, user.id, db)
+    return ApiResponse(data=None, message="질문을 삭제했어요.")
+
+
 @router.get("", response_model=ApiResponse[SurveyList])
 async def listing(category: str = Query("", max_length=20), q: str = Query("", max_length=200), scope: Literal["all", "created", "participated"] = "all", sort: Literal["latest", "popular"] = "latest", offset: int = Query(0, ge=0, le=100000), user: User | None = Depends(get_optional_user), guest: str = Depends(get_guest_session_id), db: AsyncSession = Depends(get_db)) -> ApiResponse[SurveyList]:
     return ApiResponse(data=await service.listing(db, category, q, scope, user.id if user else None, guest, offset, sort))

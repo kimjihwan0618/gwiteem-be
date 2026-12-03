@@ -2,7 +2,7 @@
 import hashlib
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.choice_categories import category_label
-from app.core.exceptions import InvalidRequestException, NotFoundException, UnauthorizedException
+from app.core.exceptions import InvalidRequestException, NotFoundException, UnauthorizedException, ForbiddenException
 from app.models.survey import Survey, SurveyResponse, new_token
 from app.repositories import survey_repo as repo
 from app.schemas.survey import SurveyCreate, SurveyDetail, SurveyItem, SurveyList
@@ -55,6 +55,13 @@ async def create(body: SurveyCreate, user_id: int, guest: str, db: AsyncSession)
     survey = Survey(**body.model_dump(), author_id=user_id, is_demo=False)
     await repo.save(survey, db)
     return await detail(survey.slug, user_id, guest, db)
+
+
+async def remove(slug: str, user_id: int, db: AsyncSession) -> None:
+    survey = await require(slug, db, lock=True)
+    if survey.author_id != user_id:
+        raise ForbiddenException("작성자만 질문을 삭제할 수 있습니다.")
+    await repo.remove(survey, db)
 
 
 async def answer(slug: str, answers: list[int], user_id: int | None, guest: str, db: AsyncSession) -> SurveyDetail:
