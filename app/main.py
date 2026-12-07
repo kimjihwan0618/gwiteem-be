@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title=settings.APP_NAME,
     description="일상의 선택을 나누고 결과를 확인하는 서비스 API",
-    version="1.0.1",
+    version="1.1.0",
     lifespan=lifespan,
 )
 
