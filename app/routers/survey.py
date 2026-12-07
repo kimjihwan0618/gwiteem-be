@@ -8,7 +8,15 @@ from app.schemas.common import ApiResponse
 from app.schemas.survey import SurveyCreate, SurveyAnswer, ShareSetting, SurveyDetail, SurveyList, SurveyEnvelope, SurveyMigration
 from app.services import survey_service as service
 
+from app.schemas.survey_ai import SurveyDraftRequest, SurveyDraftResponse
+from app.services import survey_ai_service
+
 router = APIRouter(prefix="/surveys", tags=["surveys"])
+
+
+@router.post("/ai-draft", response_model=SurveyDraftResponse)
+async def ai_draft(body: SurveyDraftRequest, user: User = Depends(get_current_user)) -> SurveyDraftResponse:
+    return SurveyDraftResponse(data=await survey_ai_service.generate(body, user.id), message="초안을 만들었어요. 내용을 확인해 주세요.")
 
 
 @router.delete("/{slug}", response_model=ApiResponse[None])

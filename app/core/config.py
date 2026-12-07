@@ -5,6 +5,7 @@
 """
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +29,11 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     JWT_ACCESS_EXPIRE_MINUTES: int = 30
     JWT_REFRESH_EXPIRE_DAYS: int = 14
+
+    # --- 속마음 AI 초안 ---
+    OPENAI_API_KEY: str = ""
+    OPENAI_SURVEY_MODEL: str = "gpt-4.1-mini"
+    SURVEY_AI_DAILY_LIMIT: int = Field(default=10, ge=1, le=100)
 
     # --- OAuth ---
     NAVER_CLIENT_ID: str = ""

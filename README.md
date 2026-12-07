@@ -202,3 +202,7 @@ python -m pytest app/tests -q
 기본 로그 경로는 로컬에서 `<BE>/logs/api-access.log`, NAS의 `/app` 마운트 배포에서는 `/app/logs/api-access.log`입니다. 로그를 배포 파일과 분리하려면 영속 디렉터리를 `/var/log/gwiteem`에 마운트하고 `file_path = "/var/log/gwiteem/api-access.log"`로 설정하세요. 실제 NAS 마운트 변경은 별도로 적용해야 합니다. 기본 TOML은 `app` 디렉터리와 함께 배포 패키지에 포함됩니다.
 
 표준 롤링 파일은 단일 프로세스용입니다. 여러 worker/컨테이너가 동일 파일에 기록하도록 구성하지 마세요. 다중 프로세스로 확장할 때는 `file_enabled = false`와 콘솔 로그 수집기의 롤링을 사용하거나 프로세스별 독립 파일 경로로 분리해야 합니다. 기존 Uvicorn 접근 로그는 별도 출력되며 필요하면 실행 옵션 `--no-access-log`로 중복 접근 로그를 끌 수 있습니다.
+
+## 속마음 AI 초안
+
+로그인 후 `POST /api/v1/surveys/ai-draft`로 주제·카테고리·문항 수를 보내면 OpenAI 기반 질문 묶음 초안을 반환합니다. DB에 게시하지 않으며 기존 게시 API는 사용자가 검토한 뒤 호출합니다. 구조화 출력·입력/출력 검증·회원별 호출 제한·시간 초과 처리를 포함합니다. 설정과 검증은 [AI 초안 운영 안내](docs/survey-ai.md)를 참고하세요. 이 기능은 검색을 사용하지 않는 LLM 생성 기능이며 RAG는 아닙니다.
